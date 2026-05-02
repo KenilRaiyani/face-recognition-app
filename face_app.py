@@ -59,7 +59,6 @@ class FaceRecogApp:
 
 
     def _build_ui(self):
-        # ── Header ──
         hdr = tk.Frame(self.root, bg="#0d0d1a", pady=12)
         hdr.pack(fill="x")
 
@@ -74,11 +73,9 @@ class FaceRecogApp:
             font=("Courier New", 11), fg="#555577", bg="#0d0d1a"
         ).pack(side="right", padx=24)
 
-        # ── Main canvas ──
         body = tk.Frame(self.root, bg="#0d0d1a")
         body.pack(fill="both", expand=True, padx=20, pady=(0, 10))
 
-        # Camera feed
         cam_frame = tk.Frame(body, bg="#111127", bd=2, relief="flat",
                              highlightbackground="#00ffe0", highlightthickness=1)
         cam_frame.pack(side="left", fill="both", expand=True)
@@ -179,7 +176,7 @@ class FaceRecogApp:
         for lid, name in self.label_db.items():
             self.faces_listbox.insert("end", f"  {name}")
 
-    # ── Camera control ───────────────────────────
+    # ─ Camera control
 
     def start_camera(self):
         self.cap = cv2.VideoCapture(0)
@@ -206,7 +203,7 @@ class FaceRecogApp:
         self.conf_var.set(0)
         self.progress_frame.pack_forget()
 
-    # ── Video loop (background thread) ───────────
+    # -- Video loop (background thread)
 
     def _video_loop(self):
         while self.running:
@@ -250,7 +247,7 @@ class FaceRecogApp:
         self.canvas.config(image=imgtk, text="")
         self.canvas.image = imgtk   # keep reference
 
-    # ── Face identification ───────────────────────
+    # -- Face identification 
 
     def _identify_face(self, face_roi, frame, x, y, w, h):
         if not self.model_loaded or not self.label_db:
@@ -293,7 +290,7 @@ class FaceRecogApp:
         if name == "Unknown":
             self.root.after(0, self._prompt_unknown)
 
-    # ── Capture new face ─────────────────────────
+    # ─ Capture new face 
 
     def _collect_face(self, face_roi, frame, x, y, w, h):
         face_resized = cv2.resize(face_roi, (100, 100))
@@ -353,7 +350,7 @@ class FaceRecogApp:
         self.recognizer.save(MODEL_FILE)
         self.model_loaded = True
 
-    # ── UI Actions ───────────────────────────────
+    # ─ UI Actions 
 
     _unknown_prompted = False   # debounce flag
 
