@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env
+venv/
+env/
+
+# App data files
+faces_db.pkl
+raw_faces.pkl
+face_model.yml
+
+# OS
+Thumbs.db
+.DS_Store
