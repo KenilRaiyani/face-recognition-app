@@ -2,6 +2,15 @@
 
 A desktop app that uses your webcam to recognise faces in real time. Built with Python, OpenCV, and Tkinter.
 
+
+---
+
+## Screenshots
+
+<img width="1847" height="1012" alt="image" src="https://github.com/user-attachments/assets/0b3b1db2-eaff-4320-bace-6c5e4ffa6a40" />
+<img width="1742" height="896" alt="image" src="https://github.com/user-attachments/assets/4277c7f8-77b5-44b3-819a-1a38d861e887" />
+
+
 ---
 
 ## Features
